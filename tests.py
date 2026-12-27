@@ -1,9 +1,11 @@
 """Testes para hmac_validator: 8 casos cobrindo caminho felizes e de erro."""
 
+import sys
+
 import hmac_validator as hv
 
 
-def main() -> None:
+def main() -> int:
     secret = "whsec_test_secret_123"
     body = b'{"event": "payment.success", "amount": 100}'
     now = 1700000000
@@ -46,7 +48,8 @@ def main() -> None:
 
     print()
     print(f"{passed}/{len(cases)} test cases passed.")
+    return 0 if passed == len(cases) else 1
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())
