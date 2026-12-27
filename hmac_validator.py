@@ -12,7 +12,6 @@ from __future__ import annotations
 import hashlib
 import hmac
 import time
-from typing import Optional
 
 
 def compute_signature(secret: str, timestamp: int, raw_body: bytes) -> str:
@@ -26,7 +25,7 @@ def compute_signature(secret: str, timestamp: int, raw_body: bytes) -> str:
     Returns:
         Assinatura hex (64 caracteres).
     """
-    signed_payload = f"{timestamp}.".encode("utf-8") + raw_body
+    signed_payload = f"{timestamp}.".encode() + raw_body
     return hmac.new(
         secret.encode("utf-8"),
         signed_payload,
@@ -34,7 +33,7 @@ def compute_signature(secret: str, timestamp: int, raw_body: bytes) -> str:
     ).hexdigest()
 
 
-def build_header(secret: str, raw_body: bytes, timestamp: Optional[int] = None) -> str:
+def build_header(secret: str, raw_body: bytes, timestamp: int | None = None) -> str:
     """Monta o valor do header X-Signature (lado emissor).
 
     Returns:
@@ -45,7 +44,7 @@ def build_header(secret: str, raw_body: bytes, timestamp: Optional[int] = None) 
     return f"t={t},v1={sig}"
 
 
-def _parse_header(header: str) -> Optional[dict[str, str]]:
+def _parse_header(header: str) -> dict[str, str] | None:
     """Parseia 't=...,v1=...' em dict. Retorna None se vazio."""
     if not header:
         return None
@@ -63,7 +62,7 @@ def verify_signature(
     raw_body: bytes,
     header: str,
     max_age_seconds: int = 300,
-    now: Optional[int] = None,
+    now: int | None = None,
 ) -> tuple[bool, str]:
     """Valida o header contra o corpo. Timing-safe.
 

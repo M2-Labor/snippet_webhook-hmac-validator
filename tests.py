@@ -32,7 +32,7 @@ def main() -> None:
          lambda: hv.verify_signature(secret, body, f"t={now}", now=now),
          (False, "malformed_header")),
         ("non-numeric timestamp",
-         lambda: hv.verify_signature(secret, body, f"t=abc,v1=xyz", now=now),
+         lambda: hv.verify_signature(secret, body, "t=abc,v1=xyz", now=now),
          (False, "malformed_header")),
     ]
 
