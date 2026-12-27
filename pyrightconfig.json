@@ -1,6 +1,6 @@
 {
   "pythonVersion": "3.12",
-  "typeCheckingMode": "basic",
+  "typeCheckingMode": "strict",
   "include": ["*.py"],
   "exclude": [".venv", ".ruff_cache", "__pycache__"]
 }
