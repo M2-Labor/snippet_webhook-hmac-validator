@@ -96,7 +96,7 @@ def verify_signature(
 
 
 if __name__ == "__main__":
-    secret = "whsec_test_secret_123"
+    secret = "whsec_test_secret_123"  # nosec B105 - segredo de teste do demo
     body = b'{"event": "payment.success", "amount": 100}'
     header = build_header(secret, body, timestamp=1700000000)
 

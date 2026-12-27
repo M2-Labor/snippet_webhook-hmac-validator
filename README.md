@@ -1,5 +1,7 @@
 # webhook-hmac-validator
 
+[![CI](https://github.com/M2-Labor/snippet_webhook-hmac-validator/actions/workflows/ci.yml/badge.svg)](https://github.com/M2-Labor/snippet_webhook-hmac-validator/actions/workflows/ci.yml)
+
 Valida assinatura HMAC-SHA256 de webhook (formato Stripe-style) com comparação
 timing-safe e proteção contra replay. Stdlib only — zero dependências.
 
