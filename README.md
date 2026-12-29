@@ -45,6 +45,7 @@ Se qualquer etapa falhar → `401` e log.
 ## Rodar
 
 ```bash
+python run.py               # executa os 8 testes
 python hmac_validator.py    # demo com header de exemplo
 python tests.py             # 8 testes
 ```
@@ -86,7 +87,7 @@ Verify (6 min later):    ok=False reason=timestamp_expired
 ## Análise — quais ataques cada defesa bloqueia
 
 **Sem assinatura (baseline)** → qualquer um manda qualquer coisa.
-É o estado do `webhook_llm_save.py` do snippet 05. Funciona para demo, mas
+É o estado do `webhook_llm_save.py` do `webhook-llm-save`. Funciona para demo, mas
 não serve para produção.
 
 **Sem `hmac.compare_digest` (usando `==`)** → **timing attack**. `==` em strings
@@ -125,9 +126,9 @@ retornamos `malformed_header` (4xx em vez de 500).
 - `max_age_seconds` fixo em 300s (5 min) — configurável via argumento, mas sem override por chamada
 - Não testa timing attack de verdade (impossível em teste determinístico) — confia em `hmac.compare_digest`
 
-## Integração com o snippet 05
+## Integração com o webhook-llm-save
 
-Para plugar no `webhook_llm_save.py` do snippet 05:
+Para plugar no `webhook_llm_save.py` do `webhook-llm-save`:
 
 ```python
 from hmac_validator import verify_signature
